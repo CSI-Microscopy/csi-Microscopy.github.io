@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light dark">
+<title>השוואת ציוד הדמיה · CSI</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Rubik:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>/* shares the site's theme choice (site.js uses the same key) */
+(function(){try{var t=localStorage.getItem('csi-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+/* Layout: מסך סקירה לישיבת צוות — סרגל קטגוריות דביק; בכל קטגוריה רשימת מכשירים בצד ומסך מכשיר מלא; מצב השוואה; חבילות; ממצאים.
+   צבעי הקטגוריות לקוחים מעולם ההדמיה: ציאן לפאזה, מגנטה לצבענים של על-רזולוציה, ענבר ל-IR, ירוק לסורק השקפים. */
+:root {
+  --bg: #eef2f4; --surface: #ffffff; --surface-2: #e6ecef; --ink: #102029; --muted: #566670; --line: #d3dce1;
+  --accent: #0a6688; --accent-soft: #d9ecf3; --accent-ink: #ffffff;
+  --c-holo: #0d7d92; --c-smlm: #a8326b; --c-chem: #a35d12; --c-scan: #2e7a4c;
+  --c-holo-soft: #d8eef2; --c-smlm-soft: #f5dfe9; --c-chem-soft: #f6e8d6; --c-scan-soft: #dcefe3;
+  --good: #1d7346; --good-soft: #e0f2e7; --warn: #955800; --warn-soft: #fbeed6; --bad: #ad2a20; --bad-soft: #f9e1de;
+  --prop: #5b3fa0; --prop-soft: #ebe5f8; --img-bg: #ffffff;
+  --f-display: "Rubik", "Segoe UI", "Arial Hebrew", system-ui, sans-serif;
+  --f-body: "Assistant", "Segoe UI", "Arial Hebrew", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c1519; --surface: #13202a; --surface-2: #1a2933; --ink: #e2eaee; --muted: #93a4ae; --line: #263741;
+  --accent: #5bb6d6; --accent-soft: #13313d; --accent-ink: #04161d;
+  --c-holo: #4cc3d6; --c-smlm: #e57aa9; --c-chem: #e6a35b; --c-scan: #6cc493;
+  --c-holo-soft: #10323a; --c-smlm-soft: #3a1a2a; --c-chem-soft: #3a2a14; --c-scan-soft: #143222;
+  --good: #63c58f; --good-soft: #143222; --warn: #e3a94f; --warn-soft: #3a2b12; --bad: #f08479; --bad-soft: #3d1b18;
+  --prop: #b9a3ef; --prop-soft: #2a2140; --img-bg: #f4f6f7; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0c1519; --surface: #13202a; --surface-2: #1a2933; --ink: #e2eaee; --muted: #93a4ae; --line: #263741;
+  --accent: #5bb6d6; --accent-soft: #13313d; --accent-ink: #04161d;
+  --c-holo: #4cc3d6; --c-smlm: #e57aa9; --c-chem: #e6a35b; --c-scan: #6cc493;
+  --c-holo-soft: #10323a; --c-smlm-soft: #3a1a2a; --c-chem-soft: #3a2a14; --c-scan-soft: #143222;
+  --good: #63c58f; --good-soft: #143222; --warn: #e3a94f; --warn-soft: #3a2b12; --bad: #f08479; --bad-soft: #3d1b18;
+  --prop: #b9a3ef; --prop-soft: #2a2140; --img-bg: #f4f6f7; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+h1, h2, h3, h4 { font-family: var(--f-display); margin: 0; line-height: 1.2; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent); }
+bdi { unicode-bidi: isolate; }
+.nw { white-space: nowrap; }
+.pick span { white-space: nowrap; }
+.nm { font-family: var(--f-mono); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.muted { color: var(--muted); }
+button, select, input { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.theme-btn { font: inherit; font-size: 0.85rem; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 99px; padding: 5px 12px; cursor: pointer; white-space: nowrap; }
+.theme-btn:hover { border-color: var(--accent); }
+.sitenav { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-inline-start: auto; }
+.sitenav a { font-size: 0.88rem; font-weight: 600; color: var(--muted); text-decoration: none; padding: 4px 10px; border-radius: 99px; border: 1px solid transparent; }
+.sitenav a:hover { color: var(--ink); border-color: var(--line); }
+.sitenav a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.help-btn { font: inherit; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.intro { position: fixed; inset: 0; z-index: 60; background: rgba(6, 14, 18, 0.58); display: grid; place-items: center; padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.intro[hidden] { display: none; }
+.intro-card { background: var(--surface); color: var(--ink); width: min(920px, 100%); max-height: 100%; overflow: auto; border-radius: 18px; padding: 26px 30px; display: grid; gap: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.intro-card h2 { font-size: 1.6rem; }
+.intro-pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.intro-pages div { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.intro-pages b { font-family: var(--f-display); font-size: 1.02rem; }
+.intro-pages span { font-size: 0.93rem; }
+.intro-card ul { margin: 0; padding: 0; padding-inline-start: 20px; display: grid; gap: 4px; font-size: 0.95rem; }
+.intro-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+/* top bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1500px; margin: 0 auto; padding-block: 10px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 8px; }
+.brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.brand h1 { font-size: 1.3rem; }
+.brand .muted { font-size: 0.9rem; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+.tab { flex: none; border: 0; background: none; color: var(--muted); padding: 8px 14px 10px; font-weight: 600; font-size: 1rem; cursor: pointer; border-bottom: 3px solid transparent; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--tc, var(--accent)); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--tc, var(--accent)); flex: none; }
+
+.wrap { max-width: 1500px; margin: 0 auto; padding-block: 24px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.view { display: grid; gap: 24px; min-width: 0; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; white-space: nowrap; }
+.chip.quote { background: var(--prop-soft); color: var(--prop); }
+.chip.est { background: var(--warn-soft); color: var(--warn); }
+.chip.rec { background: var(--good-soft); color: var(--good); }
+.chip.list { background: var(--accent-soft); color: var(--accent); }
+.chip.prop { background: var(--prop); color: var(--surface); }
+.chip.cat { background: var(--cs); color: var(--cc); }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+.pill.good { background: var(--good-soft); color: var(--good); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+
+/* category layout */
+.catgrid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 112px); display: grid; gap: 8px; max-height: calc(100vh - 130px); overflow-y: auto; padding-inline-end: 4px; }
+.rail-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.rail-head h2 { font-size: 1.15rem; color: var(--cc); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); color: var(--muted); padding: 5px 12px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+.seg button[aria-pressed="true"] { background: var(--cc); color: var(--surface); }
+.ritem { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; border: 1px solid transparent; background: transparent; text-align: start; cursor: pointer; color: var(--ink); width: 100%; }
+.ritem:hover { background: var(--surface); }
+.ritem[aria-current="true"] { background: var(--surface); border-color: var(--cc); box-shadow: inset -4px 0 0 var(--cc); }
+.thumb { width: 64px; height: 52px; border-radius: 6px; background: var(--img-bg); display: grid; place-items: center; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.ritem b { display: block; font-size: 0.95rem; line-height: 1.25; }
+.ritem small { color: var(--muted); font-size: 0.8rem; }
+.ritem .sc { font-family: var(--f-mono); font-weight: 600; font-size: 0.95rem; }
+.ph { width: 100%; height: 100%; display: grid; place-items: center; background: var(--cs); color: var(--cc); font-family: var(--f-display); font-weight: 700; font-size: 0.8rem; text-align: center; padding: 4px; line-height: 1.1; }
+
+/* product panel */
+.prod { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; min-width: 0; }
+.prod-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.prod-img { background: var(--img-bg); display: grid; place-items: center; padding: 20px; min-height: 340px; border-inline-start: 1px solid var(--line); position: relative; }
+.prod-img img { max-height: 380px; width: 100%; object-fit: contain; }
+.prod-img .ph { border-radius: 12px; min-height: 300px; font-size: 1.6rem; }
+.credit { position: absolute; bottom: 8px; inset-inline-start: 12px; font-size: 0.72rem; color: #5d6870; }
+.prod-head { padding: 24px 26px; display: grid; gap: 14px; align-content: start; }
+.prod-head .eyebrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.prod-head h2 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.prod-head .sub { color: var(--muted); font-size: 1.05rem; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 1rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.money { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.money div { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; display: grid; gap: 2px; }
+.money span { font-size: 0.82rem; color: var(--muted); }
+.money b { font-family: var(--f-mono); font-weight: 500; font-size: 1.12rem; }
+.money .tot { background: var(--cs); }
+.money .tot b { color: var(--cc); font-weight: 600; }
+.action { border-inline-start: 4px solid var(--cc); background: var(--cs); padding: 10px 14px; border-radius: 6px; font-weight: 600; }
+.prod-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr); }
+.pcol { padding: 22px 26px; display: grid; gap: 12px; align-content: start; border-inline-start: 1px solid var(--line); min-width: 0; }
+.pcol:first-child { border-inline-start: 0; }
+.pcol h3 { font-size: 1.05rem; }
+.specs { display: grid; gap: 0; }
+.specs div { display: grid; grid-template-columns: 9em 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 0.98rem; }
+.specs div:last-child { border-bottom: 0; }
+.specs span { color: var(--muted); }
+.pc { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pc li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; font-size: 0.98rem; }
+.pc li::before { font-weight: 700; font-family: var(--f-mono); }
+.pc.pro li::before { content: "+"; color: var(--good); }
+.pc.con li::before { content: "−"; color: var(--bad); }
+.bars { display: grid; gap: 9px; }
+.bar { display: grid; grid-template-columns: 8.5em 1fr 1.6em; gap: 10px; align-items: center; font-size: 0.92rem; }
+.bar .tr { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.bar .tr i { display: block; height: 100%; background: var(--cc); border-radius: 4px; }
+.bar b { font-family: var(--f-mono); font-weight: 500; text-align: end; }
+.qbig { display: flex; align-items: baseline; gap: 10px; }
+.qbig b { font-family: var(--f-mono); font-size: 2.2rem; color: var(--cc); font-weight: 500; }
+.prod-foot { display: grid; gap: 10px; padding: 16px 26px 22px; border-top: 1px solid var(--line); font-size: 0.92rem; }
+.prod-foot details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.prod-foot details > div { margin-top: 8px; display: grid; gap: 8px; }
+.prod-foot ol { margin: 0; padding: 0; padding-inline-start: 20px; word-break: break-word; }
+.quote-line { background: var(--prop-soft); color: var(--ink); border-radius: 8px; padding: 8px 12px; }
+.pager { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 9px 16px; cursor: pointer; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+.btn:hover { border-color: var(--cc, var(--accent)); }
+.btn small { color: var(--muted); font-weight: 400; }
+.hint { font-size: 0.85rem; color: var(--muted); }
+
+/* compare */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { padding: 10px 12px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { background: var(--surface-2); font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+td.n, th.n { text-align: end; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.cmp-name { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center; min-width: 230px; }
+.cmp-name .thumb { width: 76px; height: 60px; }
+.cmp-name button { all: unset; cursor: pointer; font-weight: 700; color: var(--ink); }
+.cmp-name button:hover { color: var(--cc); text-decoration: underline; }
+.mini { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 5px; font-family: var(--f-mono); font-size: 0.85rem; }
+.m1 { background: var(--bad-soft); color: var(--bad); } .m2 { background: var(--warn-soft); color: var(--warn); } .m3 { background: var(--surface-2); color: var(--ink); } .m4 { background: var(--accent-soft); color: var(--accent); } .m5 { background: var(--good-soft); color: var(--good); }
+tr.isprop td { background: var(--prop-soft); }
+
+/* overview */
+.hero { display: grid; gap: 10px; }
+.hero h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.hero p { max-width: 70ch; font-size: 1.08rem; }
+.callout { background: var(--warn-soft); border-radius: 12px; padding: 14px 18px; display: grid; gap: 4px; }
+.budget { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.budget div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; }
+.budget span { color: var(--muted); font-size: 0.9rem; }
+.budget b { font-family: var(--f-mono); font-size: 1.35rem; font-weight: 500; }
+.catcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.catcard { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--cc); border-radius: 14px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+.catcard h3 { font-size: 1.15rem; color: var(--cc); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pick { all: unset; cursor: pointer; display: grid; gap: 6px; padding: 8px; border-radius: 10px; background: var(--surface-2); }
+.pick:hover, .pick:focus-visible { outline: 2px solid var(--cc); }
+.pick .thumb { width: 100%; height: 110px; }
+.pick small { color: var(--muted); font-size: 0.78rem; font-weight: 700; }
+.pick b { font-size: 0.95rem; line-height: 1.25; }
+.pick span { font-family: var(--f-mono); font-size: 0.9rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.card.ref { border-color: var(--prop); border-width: 2px; }
+.card .ey { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.card .big { font-family: var(--f-mono); font-size: 1.45rem; }
+.card .pill { justify-self: start; }
+.card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.card li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: center; font-size: 0.92rem; }
+.card li .thumb { width: 44px; height: 36px; }
+.card dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; font-size: 0.9rem; }
+.card dt { color: var(--muted); }
+.card dd { margin: 0; text-align: end; white-space: nowrap; }
+
+/* bundles */
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.ctl { display: grid; gap: 4px; font-size: 0.92rem; }
+.ctl input, .ctl select { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.ctl input[type="number"] { font-family: var(--f-mono); direction: ltr; text-align: left; }
+.ctl small { color: var(--muted); font-size: 0.78rem; }
+
+/* findings */
+.findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.findings li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; }
+.findings li b:first-child { font-family: var(--f-display); font-size: 1.05rem; }
+.method { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; display: grid; gap: 10px; }
+.method ol { margin: 0; padding: 0; padding-inline-start: 22px; display: grid; gap: 10px; }
+.formula { background: var(--surface-2); border-radius: 8px; padding: 8px 12px; margin-top: 4px; white-space: pre-wrap; }
+
+
+/* package builder + form */
+.builder { display: grid; gap: 14px; }
+.bcats { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.bcat { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--cc); border-radius: 12px; padding: 12px; display: grid; gap: 4px; align-content: start; }
+.bcat h3 { font-size: 1rem; color: var(--cc); padding: 2px 4px 6px; }
+.brow { display: grid; grid-template-columns: 22px 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 4px; border-radius: 8px; cursor: pointer; }
+.brow:hover { background: var(--surface-2); }
+.brow input { width: 18px; height: 18px; accent-color: var(--cc); }
+.brow .thumb { width: 52px; height: 40px; }
+.brow b { font-size: 0.92rem; font-weight: 600; line-height: 1.25; display: block; }
+.brow small { color: var(--muted); font-size: 0.78rem; }
+.brow .nm { font-size: 0.88rem; }
+.brow.on { background: var(--cs); }
+.totbar { position: sticky; bottom: 0; z-index: 5; background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; padding: 12px 16px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; box-shadow: 0 -4px 18px rgba(0,0,0,.08); }
+.totbar div { display: grid; }
+.totbar span { font-size: 0.8rem; color: var(--muted); }
+.totbar b { font-family: var(--f-mono); font-weight: 500; font-size: 1.1rem; }
+.totbar .grow { flex: 1; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.covers { display: flex; flex-wrap: wrap; gap: 6px; }
+.form-head { display: grid; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+.form-head h2 { font-size: 1.6rem; }
+.form-tbl textarea { width: 100%; min-width: 170px; min-height: 62px; font: inherit; font-size: 0.88rem; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; resize: vertical; }
+.form-tbl tfoot td { font-weight: 700; background: var(--surface-2); }
+.xbtn { border: 0; background: none; color: var(--bad); cursor: pointer; font-size: 1.2rem; padding: 2px 6px; }
+.req { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
+.reqcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.reqcard h3 { font-size: 1.05rem; }
+.reqcard textarea { width: 100%; min-height: 210px; font: inherit; font-size: 0.9rem; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; }
+.toast { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: 10px 18px; border-radius: 10px; font-weight: 600; z-index: 50; }
+.caps th[scope="row"], .caps thead th:first-child { position: sticky; inset-inline-start: 0; z-index: 2; box-shadow: inset -1px 0 0 var(--line); }
+.sortbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 0.95rem; }
+.sortbar select { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.sorth { all: unset; cursor: pointer; font-weight: 700; color: inherit; }
+.sorth:hover { color: var(--ink); text-decoration: underline; }
+.sorth:focus-visible { outline: 2px solid var(--accent); }
+tr.grp td { background: var(--cs); color: var(--cc); font-weight: 700; }
+#copybuf { width: 100%; min-height: 120px; font-family: var(--f-mono); font-size: 0.8rem; }
+@media (max-width: 860px) { .req { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 1100px) {
+  .prod-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .prod-body .pcol:last-child { grid-column: 1 / -1; border-inline-start: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 860px) {
+  .catgrid { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; max-height: none; grid-auto-flow: column; grid-auto-columns: 230px; overflow-x: auto; padding-bottom: 6px; }
+  .rail-head { position: sticky; inset-inline-start: 0; }
+  .prod-top { grid-template-columns: minmax(0, 1fr); }
+  .prod-img { border-inline-start: 0; border-bottom: 1px solid var(--line); min-height: 240px; }
+  .prod-body { grid-template-columns: minmax(0, 1fr); }
+  .pcol { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .pcol:first-child { border-top: 0; }
+  .money { grid-template-columns: minmax(0, 1fr); }
+  .findings { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.notice { background: var(--warn-soft); border-radius: 10px; padding: 10px 14px; font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><h1>השוואת ציוד ההדמיה</h1><nav class="sitenav" aria-label="קישורים"><a href="/">אתר CSI</a><button class="theme-btn" id="themeBtn" type="button">◐ לפי המערכת</button><button class="help-btn" data-help type="button" aria-label="הסבר על העמוד" title="הסבר על העמוד">?</button></nav></div>
+    <nav class="tabs" id="tabs" aria-label="מעבר בין חלקי ההשוואה"></nav>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h">
+  <div class="intro-card">
+    <h2 id="intro-h">השוואת ציוד ההדמיה לצוות</h2>
+    <p>עמוד זמני לצוות CSI, לבחינת הרכש של ציוד הדמיה חדש. הוא יוסר מהאתר אחרי החלטות הרכש, ואינו מקושר מהאתר או ממנועי חיפוש. <b>אין בעמוד מחירים.</b> הניתוח הכספי המלא (הצעות, עלויות ל-5 שנים, חבילות מול התקציב) נמצא בגרסה הפנימית ב-claude.ai.</p>
+    <div class="intro-pages">
+      <div><b>סקירה</b><span>ארבע הקטגוריות, ההצעה של Bruker בכל קטגוריה והחלופה בעלת הציון הגבוה.</span></div>
+      <div><b>קטגוריות</b><span>מסך לכל מכשיר: תמונה, מפרט, יתרונות וחסרונות, ציון וספק בישראל. "השוואה" מציגה את כל המכשירים בקטגוריה, ובסורקי שקפים יש גם "יכולות" לתהליך העבודה.</span></div>
+      <div><b>שיטה</b><span>איך חושבו הציונים, ומה אפשר ומה אי אפשר להסיק מהם.</span></div>
+    </div>
+    <ul>
+      <li>מעבר בין מכשירים: הרשימה בצד, כפתורי הבא/הקודם או מקשי החיצים. לכל מכשיר כתובת משלו לשיתוף.</li>
+      <li>הציונים (1 עד 5) הם שיפוט של האנליסט על סמך מפרטים ומקורות, ולא מבחן משווה. ההכרעה צריכה להתקבל אחרי הדגמות.</li>
+    </ul>
+    <div class="intro-foot"><span class="muted" style="font-size:.85rem">נא לא להפיץ מחוץ לצוות.</span><button class="btn primary" id="intro-go" type="button">כניסה</button></div>
+  </div>
+</div>
+<script>
+const DATA = {"CATS":[{"id":"holo","name":"הולוטומוגרפיה ללא סימון / הדמיית פאזה כמותית","short":"הולוטומוגרפיה","w":20},{"id":"smlm","name":"על-רזולוציה (SMLM עם ריבוב, או STED)","short":"על-רזולוציה","w":30},{"id":"chem","name":"הדמיה כימית תת-מיקרונית ללא סימון (O-PTIR וחלופות)","short":"הדמיה כימית","w":25},{"id":"scan","name":"סורק שקפים (יחידה אחת, יותר מ-6 שקפים)","short":"סורק שקפים","w":25}],"CRIT":[{"name":"ביצועים","short":"ביצועים","w":25},{"name":"התאמת יכולות","short":"יכולות","w":20},{"name":"קלות שימוש","short":"שימוש","w":10},{"name":"שירות מקומי","short":"שירות","w":15},{"name":"תוכנה ונתונים","short":"תוכנה","w":10},{"name":"בשלות וסיכון","short":"בשלות","w":20}],"ITEMS":[{"id":"nl96","cat":"holo","name":"Nanolive 3D Cell Explorer 96focus FTC","sub":"כולל פלואורסצנציה","prop":true,"vendor":"Nanolive (שווייץ)","il":"Merkel Technologies","tech":"הולוטומוגרפיה תלת-ממדית","s":[3,4,5,4,3,3],"specs":[["רזולוציה","רוחבית מתחת ל-{{200 nm}}, צירית כ-{{400 nm}}"],["עומק הדמיה","{{30 µm}}"],["פלואורסצנציה","3 ערוצים ({{FITC/TRITC/Cy5}})"],["פורמט דגימה","צלחות 96 בארות וצלחות {{35 mm}}"],["תאים חיים","אינקובטור {{CO₂}} על הבמה (כלול)"]],"pros":["מבחני AI מוכנים (ציטוטוקסיות, מיטוכונדריה, טיפות שומן)","מפיץ מקומי מוכר, וההצעה כוללת משלוח ושחרור ממכס"],"cons":["עומק של {{30 µm}} בלבד, מתאים בעיקר לשכבה חד-תאית","חברה פרטית קטנה, ללא חומרה חדשה מאז 2023","הנתונים והניתוח נשענים על התוכנה של היצרן"],"action":null,"img":"nl96.jpg","credit":"Nanolive SA"},{"id":"nlcxf","cat":"holo","name":"Nanolive 3D Cell Explorer-fluo (CX-F)","sub":"","prop":false,"vendor":"Nanolive (שווייץ)","il":"Merkel Technologies","tech":"הולוטומוגרפיה תלת-ממדית","s":[3,2,4,4,3,3],"specs":[["רזולוציה","כמו 96focus"],["שדה ראייה","{{90×90×30 µm}}"],["פלואורסצנציה","3 ערוצים"],["פורמט דגימה","צלחת בודדת"]],"pros":["מתאים למעבדה בודדת"],"cons":["ללא אוטומציה לצלחות רב-בארות","תפוקה נמוכה למערך רב-משתמשים"],"action":"רלוונטי רק אם מוותרים על 96 בארות","img":"nlcxf.jpg","credit":"Nanolive SA"},{"id":"tcmini","cat":"holo","name":"Tomocube HT-X1 mini","sub":"","prop":false,"vendor":"Tomocube (קוריאה, נסחרת בבורסה)","il":"לא אומת","tech":"הולוטומוגרפיה תלת-ממדית (LED)","s":[3,3,4,2,3,3],"specs":[["רזולוציה","{{170×170×840 nm}}"],["תאורה","LED, פחות פוטוטוקסי"],["פלואורסצנציה","עד 3 ערוצים (אופציה)"],["תאים חיים","אינקובטור אופציונלי"]],"pros":["אותה פלטפורמת תוכנה כמו ה-Plus"],"cons":["ביצועים ושדה ראייה מצומצמים לעומת ה-Plus"],"action":null,"img":"tcmini.jpg","credit":"Tomocube (via Nuhsbaum)"},{"id":"tcx1","cat":"holo","name":"Tomocube HT-X1","sub":"","prop":false,"vendor":"Tomocube (קוריאה)","il":"לא אומת","tech":"הולוטומוגרפיה תלת-ממדית (LED)","s":[4,4,4,2,3,4],"specs":[["רזולוציה","רוחבית {{160 nm}}, צירית {{810 nm}}"],["מהירות","{{1.3 s}} לנפח"],["עומק סריקה","עד {{146 µm}}"],["פלואורסצנציה","4 ערוצים"],["פורמט דגימה","מצלחת {{35 mm}} ועד 96 בארות"]],"pros":["מפרט מפורסם ומפורט","עומק סריקה שמתאים גם לאורגנואידים","חברה ציבורית עם הכנסות בצמיחה"],"cons":["שירות 4 שנים בתשלום (הערכה)"],"action":null,"img":"tcx1.jpg","credit":"Tomocube"},{"id":"tcplus","cat":"holo","name":"Tomocube HT-X1 Plus","sub":"","prop":false,"vendor":"Tomocube (קוריאה)","il":"לא ידוע","tech":"הולוטומוגרפיה תלת-ממדית (LED)","s":[5,5,4,3,3,4],"specs":[["תאורה","LED ב-{{444/520/660 nm}}"],["עדשה ושדה","{{40×/0.95}}, עד {{300×300 µm}}"],["מהירות","{{0.49 s}} לצילום"],["עומק סריקה","עד {{146 µm}} (אורגנואידים)"],["פלואורסצנציה","FLX 100, 4 ערוצים עם דקונבולוציה"],["תאים חיים","אינקובטור Tokai Hit (כלול)"]],"pros":["ציון הביצועים והיכולות הגבוה בקטגוריה","עומק שמתאים לאורגנואידים ולרקמות עבות","פלואורסצנציה ב-4 ערוצים"],"cons":["שירות ל-4 שנים בתשלום (הערכה 9% לשנה)"],"action":null,"img":"tcplus.jpg","credit":"Tomocube"},{"id":"livecyte","cat":"holo","name":"Phasefocus Livecyte 2","sub":"בבעלות Bruker מאז 2024","prop":false,"vendor":"Bruker","il":"Bruker ישראל","tech":"הדמיית פאזה כמותית דו-ממדית","s":[2,4,5,4,4,4],"specs":[["רזולוציה","{{0.4 µm}} רוחבית, דו-ממדי"],["שדה ראייה","עד {{2×2 mm}}"],["פלואורסצנציה","עד 7 ערוצים"],["תאים חיים","אינקובטור מובנה"]],"pros":["מעקב תאים וקינטיקה לאורך זמן","המוצר של Bruker עצמה, עם שירות מקומי","שדה ראייה רחב"],"cons":["דו-ממדי בלבד, לא טומוגרפיה"],"action":"רק אם מעקב תאים חשוב יותר מתלת-ממד","img":"livecyte.jpg","credit":"Phasefocus (Bruker)"},{"id":"qphase","cat":"holo","name":"Telight Q-Phase","sub":"","prop":false,"vendor":"Telight (צ׳כיה)","il":"לא נמצא","tech":"הדמיית פאזה כמותית דו-ממדית","s":[2,3,3,2,3,3],"specs":[["שיטה","הולוגרפיה לא-קוהרנטית"],["מהירות","עד {{16 fps}}"],["פלואורסצנציה","שדה רחב"],["תאים חיים","אינקובטור"]],"pros":[],"cons":["דו-ממדי בלבד","אין ערוץ מכירה ושירות בישראל"],"action":"לא מומלץ להמשך","img":"qphase.jpg","credit":"Telight"},{"id":"holomon","cat":"holo","name":"PHI HoloMonitor M4 FL","sub":"","prop":false,"vendor":"Phase Holographic Imaging (שוודיה)","il":"לא נמצא","tech":"הדמיית פאזה כמותית דו-ממדית","s":[1,2,4,1,2,2],"specs":[["רזולוציה","{{1 µm}}"],["פלואורסצנציה","ערוץ אחד (GFP)"],["תאים חיים","פועל בתוך אינקובטור"]],"pros":["עובד בתוך האינקובטור"],"cons":["רזולוציה נמוכה","חברה קטנה ואין ערוץ בישראל"],"action":"לא מומלץ להמשך","img":"holomon.jpg","credit":"Phase Holographic Imaging (PHI)"},{"id":"vutara","cat":"smlm","name":"Bruker Vutara VXL (two-camera) + PlexFlo","sub":"","prop":true,"vendor":"Bruker","il":"ניו טכנולוגי ש.ק.","tech":"SMLM עם ריבוב אוטומטי","s":[5,5,4,4,4,4],"specs":[["רזולוציה","פחות מ-{{20 nm}} ב-xy, {{50 nm}} ב-z (שני מישורים)"],["שדה ראייה לריבוב","{{200×200 µm}}"],["לייזרים","{{405, 488, 555, 638, 750 nm}}"],["מצלמות","שתי Orca Fusion BT"],["ריבוב","PlexFlo: 15 מאגרים, DNA-PAINT וסימון סדרתי"],["תוכנה","SRX, ייצוא OME-TIFF"]],"pros":["פתרון ריבוב משולב ומוכח, בלי הרכבה עצמית","דגמי Vutara קודמים במכון ויצמן ובאוניברסיטת תל אביב"],"cons":["משלוח והתקנה לא כלולים (FCA)","PlexFlo מופיע כאופציה; לוודא שתא הזרימה כלול","מיועד ל-SMLM בלבד, ללא קונפוקל"],"action":null,"img":"vutara.jpg","credit":"Bruker"},{"id":"aplo","cat":"smlm","name":"ONI Aplo Scope + Aplo Flow","sub":"","prop":false,"vendor":"ONI (בריטניה)","il":"לא נמצא","tech":"SMLM עם ריבוב אוטומטי","s":[4,5,5,2,3,3],"specs":[["רזולוציה","עד {{15 nm}}"],["ריבוב","Aplo Flow: 4 נתיבים במקביל, DNA-PAINT, RESI, MERFISH"],["תאים חיים","עד {{40 °C}} ואינקובציה {{CO₂}}"],["גודל","שולחני"]],"pros":["המתחרה הישיר היחיד עם זרימה משולבת","4 נתיבים במקביל, תפוקה גבוהה","קל להפעלה במערך רב-משתמשים"],"cons":["מוצר חדש (יוני 2026), מעט ניסיון","אין ערוץ מכירה ושירות בישראל"],"action":null,"img":"aplo.jpg","credit":"ONI (Oxford Nanoimaging)"},{"id":"nanoimg","cat":"smlm","name":"ONI Nanoimager S + Elveflow","sub":"עם מערכת זרימה חיצונית","prop":false,"vendor":"ONI + Elveflow","il":"לא נמצא","tech":"SMLM עם זרימה חיצונית","s":[4,3,4,2,3,4],"specs":[["רזולוציה","פחות מ-{{20 nm}} ב-xy, פחות מ-{{50 nm}} ב-z"],["ריבוב","מערכת זרימה של Elveflow (צד שלישי)"],["גודל","שולחני"]],"pros":["קומפקטי ופשוט"],"cons":["שילוב הזרימה באחריות המערך","אין ערוץ בישראל"],"action":"עדיפות נמוכה מול Aplo","img":"nanoimg.jpg","credit":"ONI (Oxford Nanoimaging)"},{"id":"abbelight","cat":"smlm","name":"Abbelight SAFe 360 + Evident IX83","sub":"עם מערכת זרימה חיצונית","prop":false,"vendor":"Abbelight (צרפת) + Evident","il":"האחים אייזנברג (Evident, לפי מידע מהלקוח); Abbelight לא נמצא","tech":"SMLM על מיקרוסקופ קיים","s":[4,3,3,3,3,3],"specs":[["דיוק","{{15×15×15 nm}}"],["שדה ראייה","{{150×150 µm}}"],["ריבוב","Exchange-PAINT עם ריאגנטים, ללא זרימה"],["בסיס","Evident IX83"]],"pros":["אתר ייחוס בטכניון","שדה ראייה גדול"],"cons":["אין מערכת זרימה; נדרשת תוספת","שני יצרנים, שתי שכבות שירות"],"action":"לשאול את הטכניון על הניסיון","img":"abbelight.jpg","credit":"Abbelight"},{"id":"elyra","cat":"smlm","name":"Zeiss Elyra 7","sub":"SIM² ו-SMLM, עם מערכת זרימה חיצונית","prop":false,"vendor":"Zeiss","il":"גטר (לפי מידע מהלקוח); אתר ייחוס בבן-גוריון","tech":"SIM² ו-SMLM","s":[4,3,4,4,4,5],"specs":[["SIM²","עד {{60 nm}}, עד {{255 fps}}"],["SMLM","{{20–30 nm}}"],["ריבוב","ללא זרימה מובנית"]],"pros":["הדמיה מהירה של תאים חיים","יצרן גדול ומבוסס","אתר ייחוס בבן-גוריון"],"cons":["אין זרימה מובנית לריבוב"],"action":"עדיפות נמוכה","img":"elyra.jpg","credit":"Carl Zeiss Microscopy"},{"id":"nstorm","cat":"smlm","name":"Nikon N-STORM + AX R NSPARC (Ti2-E)","sub":"SMLM, קונפוקל ו-ISM במכשיר אחד","prop":false,"vendor":"Nikon","il":"אג׳נטק","tech":"SMLM, קונפוקל ו-ISM במכשיר אחד","s":[4,4,3,4,4,4],"specs":[["מצבים","N-STORM, קונפוקל AX R, על-רזולוציה NSPARC"],["STORM","כ-{{20 nm}} ב-xy"],["בסיס","Ti2-E עם Perfect Focus ובמת פיאזו"],["תאים חיים","אינקובטור על הבמה (כלול)"]],"pros":["שלושה מכשירים בגוף אחד","מפיץ מקומי מוכר","קונפוקל ו-ISM שימושיים לכל המערך"],"cons":["אין זרימה ל-DNA-PAINT מרובב","רחב יותר מהצורך שהוגדר"],"action":"רק אם קונפוקל נדרש בכל מקרה","img":"nstorm.jpg","credit":"Nikon"},{"id":"sted","cat":"smlm","name":"Abberior Facility Line STED (Olympus IX83)","sub":"STED, לא SMLM","prop":false,"vendor":"Abberior (גרמניה)","il":"האחים אייזנברג","tech":"STED (על-רזולוציה בסריקה)","s":[5,3,3,4,4,4],"specs":[["שיטה","STED עם אופטיקה מסתגלת (Rayshape)"],["גלאים","4 גלאי פוטון בודד"],["בסיס","Olympus IX83"],["תאים חיים","כן"]],"pros":["על-רזולוציה ישירה בתאים חיים, בלי שחזור","מפיץ מקומי מוכר"],"cons":["לא SMLM ואין ריבוב DNA-PAINT","לא ברור אם השנה השנייה מכוסה"],"action":"לברר כיסוי אחריות לשנה 2","img":"sted.jpg","credit":"Abberior Instruments"},{"id":"mirls","cat":"chem","name":"PSC mIRage-LS","sub":"O-PTIR + ראמאן + פלואורסצנציה","prop":true,"vendor":"Photothermal Spectroscopy Corp. (ארה״ב)","il":"ניו טכנולוגי ש.ק. (בשם PSC)","tech":"O-PTIR: IR תת-מיקרוני וראמאן","s":[4,5,3,3,3,4],"specs":[["רזולוציית IR","כ-{{500 nm}}"],["טווח ספקטרלי","QCL: {{2990–2700}} ו-{{1800–800 cm⁻¹}}"],["ראמאן","{{532 nm}}, שני סריגים"],["פלואורסצנציה","מצלמה בשדה רחב"],["דגימות","גם במים ובתאים חיים"]],"pros":["היחיד שנותן IR תת-מיקרוני וראמאן באותה נקודה","עובד על דגימות במים","בסיס פרסומים רחב"],"cons":["מיפוי היפרספקטרלי איטי"],"action":null,"img":"mirls.jpg","credit":"Photothermal Spectroscopy Corp."},{"id":"mirhsi","cat":"chem","name":"PSC mIRage-HSi","sub":"O-PTIR בסריקת לייזר","prop":false,"vendor":"Photothermal Spectroscopy Corp. (ארה״ב)","il":"כנראה אותו ערוץ (ניו טכנולוגי)","tech":"O-PTIR בסריקת לייזר","s":[5,5,3,2,3,3],"specs":[["מהירות","מהיר פי 10 עד 30 מ-LS (לפי היצרן)"],["רזולוציה","פחות מ-{{500 nm}}"]],"pros":["פותר את בעיית המהירות של LS"],"cons":["מוצר חדש (2025–2026)"],"action":null,"img":"mirhsi.jpg","credit":"Photothermal Spectroscopy Corp. (via Blue Scientific)"},{"id":"afmir","cat":"chem","name":"Bruker nanoIR3 / Dimension IconIR","sub":"AFM-IR","prop":false,"vendor":"Bruker","il":"Bruker ישראל","tech":"AFM-IR","s":[4,2,2,4,3,5],"specs":[["רזולוציה","פחות מ-{{10 nm}}"],["דגימות","משטחים ודגימות דקות"]],"pros":["רזולוציה ננומטרית","שירות מקומי של Bruker"],"cons":["תאים חיים קשים ושדות קטנים"],"action":"לא מתאים לצורך","img":"afmir.jpg","credit":"Bruker"},{"id":"witec","cat":"chem","name":"WITec alpha300 Ri","sub":"ראמאן קונפוקלי, מיקרוסקופ הפוך (witec360)","prop":false,"vendor":"Oxford Instruments WITec","il":"ננו אינסטרומנטס","tech":"ראמאן קונפוקלי","s":[3,3,3,4,3,5],"specs":[["רזולוציה","כ-{{200–300 nm}}"],["לייזרים","{{405/532/633 nm}}"],["גלאי","EMCCD"],["בסיס","Nikon Ti2-U הפוך"],["פלואורסצנציה","כן"]],"pros":["רגישות ספקטרלית גבוהה ושלושה לייזרים","יצרן ותיק"],"cons":["ללא IR","מיפוי ראמאן איטי"],"action":null,"img":"witec.jpg","credit":"WITec / Oxford Instruments"},{"id":"nanobase","cat":"chem","name":"Nanobase XperRAM-S","sub":"ראמאן קונפוקלי","prop":false,"vendor":"Nanobase (קוריאה)","il":"האחים אייזנברג (לפי מסמך ההשוואה)","tech":"ראמאן בסריקת לייזר","s":[3,3,3,4,3,2],"specs":[["לייזרים","{{532, 633, 785 nm}}"],["רזולוציה ספקטרלית","עד {{2.5 cm⁻¹}}"],["שטח סריקה","{{200×200 µm}} ב-{{40×}}"],["במה","ידנית"]],"pros":["שלושה לייזרים"],"cons":["במה ידנית","יצרן קטן עם ניסיון מצטבר קצר [הסקה]","ללא IR"],"action":"רק אם הוחלט לוותר על IR","img":"nanobase.jpg","credit":"Nanobase Inc."},{"id":"srs","cat":"chem","name":"Leica Stellaris 8 CRS","sub":"ראמאן מאולץ (SRS)","prop":false,"vendor":"Leica","il":"דובר (לפי מידע מהלקוח)","tech":"ראמאן קוהרנטי (SRS)","s":[4,3,3,4,4,4],"specs":[["מהירות","קצב וידאו"],["רזולוציה","כ-{{300 nm}}"],["ספקטרום","פסים צרים"]],"pros":["מעולה לדינמיקה בתאים חיים"],"cons":["טווח ספקטרלי צר"],"action":"עדיפות נמוכה","img":"srs.jpg","credit":"Leica Microsystems"},{"id":"hyperion","cat":"chem","name":"Bruker Hyperion II + ILIM","sub":"FTIR + QCL","prop":false,"vendor":"Bruker","il":"Bruker ישראל","tech":"FTIR ו-QCL בשדה רחוק","s":[2,2,4,4,4,5],"specs":[["רזולוציה","כ-{{5 µm}}"],["מהירות","מהיר לשטחי רקמה גדולים"],["דגימות","יבשות"]],"pros":["הדמיית IR מהירה של שטחים גדולים","שירות מקומי"],"cons":["לא מגיע לרמה תת-תאית","דגימות יבשות בלבד"],"action":"לא עונה על השאלה התת-תאית","img":"hyperion.jpg","credit":"Bruker"},{"id":"neascope","cat":"chem","name":"attocube neaSCOPE","sub":"s-SNOM / nano-FTIR","prop":false,"vendor":"attocube (גרמניה)","il":"לא נמצא","tech":"IR בשדה קרוב (s-SNOM)","s":[4,2,2,1,3,4],"specs":[["רזולוציה","{{10–20 nm}} בדגימות יבשות"],["דגימות","יבשות; נוזל ברמת מחקר"]],"pros":["רזולוציה ננומטרית"],"cons":["איטי","אין ערוץ בישראל","לא מתאים לתאים חיים"],"action":"לא מתאים לצורך","img":"neascope.jpg","credit":"attocube systems (neaspec)"},{"id":"vs200s","cat":"scan","name":"Evident VS200 (6 slides)","sub":"מגש יחיד, שדה בהיר + פלואורסצנציה","prop":false,"vendor":"Evident (Olympus)","il":"האחים אייזנברג (לפי מידע מהלקוח); מותקן באונ׳ תל אביב, בטכניון ובבר-אילן","tech":"סורק שקפים","s":[5,2,4,4,5,5],"specs":[["קיבולת","6 שקפים"],["שיטות","שדה בהיר, פלואורסצנציה, קיטוב, שדה אפל, פאזה"],["רזולוציה","{{0.137 µm/px}} ב-{{40×}}"],["קבצים","VSI, נפתח ב-QuPath וב-Fiji"]],"pros":["מגוון שיטות ההדמיה הרחב ביותר","פורמט פתוח","שלושה אתרי ייחוס בארץ"],"cons":["6 שקפים בלבד, פחות מהדרישה","השדרוג היחיד הוא מטען של 210 שקפים"],"action":"לא עומד בדרישת הקיבולת","img":"vs200s.jpg","credit":"Evident"},{"id":"versa8","cat":"scan","name":"Leica Aperio VERSA 8","sub":"8 שקפים, שדה בהיר + פלואורסצנציה + FISH","prop":false,"vendor":"Leica Biosystems","il":"רניום (לפי מידע מהלקוח; VERSA 200 באונ׳ תל אביב)","tech":"סורק שקפים","s":[4,4,4,4,3,3],"specs":[["קיבולת","8 שקפים, ניתן לשדרג ל-200"],["שיטות","שדה בהיר, 7 ערוצי פלואורסצנציה, FISH"],["עדשות","{{1.25×–63×}} כולל שמן"]],"pros":["FISH ועדשת שמן {{63×}}","מסלול שדרוג"],"cons":["העלון העדכני ביותר מ-2022, ודף המוצר כבר לא קיים"],"action":"לברר אם המוצר עדיין בפיתוח","img":"versa8.jpg","credit":"Leica Biosystems"},{"id":"midi","cat":"scan","name":"3DHISTECH Pannoramic MIDI II","sub":"12 שקפים, שדה בהיר + פלואורסצנציה","prop":false,"vendor":"3DHISTECH (הונגריה)","il":"מותקן במכון ויצמן","tech":"סורק שקפים","s":[4,4,4,3,3,4],"specs":[["קיבולת","12 שקפים"],["שיטות","שדה בהיר ופלואורסצנציה (9 מסננים)"],["רזולוציה","{{0.17–0.33 µm/px}}"],["קבצים","MRXS"]],"pros":["12 שקפים עם פלואורסצנציה","אתר ייחוס במכון ויצמן"],"cons":["MRXS: תמיכה בפלואורסצנציה ב-QuPath לא אומתה"],"action":null,"img":"midi.jpg","credit":"3DHISTECH"},{"id":"axio","cat":"scan","name":"Zeiss Axioscan 7","sub":"12 או 100 שקפים","prop":false,"vendor":"Zeiss","il":"גטר (לפי מידע מהלקוח)","tech":"סורק שקפים","s":[4,5,4,4,4,5],"specs":[["קיבולת","12 או 100 שקפים (תצורות)"],["פלואורסצנציה","Colibri 7, עד 9 ערוצים"],["עדשות","Plan-Apochromat {{5×–40×}}"],["קבצים","CZI, נפתח ב-QuPath"]],"pros":["הציון הגבוה בקטגוריה","תצורה של 12 שקפים מתאימה לצורך","פורמט פתוח"],"cons":[],"action":null,"img":"axio.jpg","credit":"Carl Zeiss Microscopy"},{"id":"s20","cat":"scan","name":"Hamamatsu NanoZoomer S20","sub":"","prop":false,"vendor":"Hamamatsu (יפן)","il":"לא אומת","tech":"סורק שקפים","s":[4,2,4,3,4,5],"specs":[["קיבולת","20 שקפים"],["שיטות","שדה בהיר בלבד"],["מהירות","כ-30 שניות ל-{{15×15 mm}}"]],"pros":["פורמט NDPI פתוח"],"cons":["ללא פלואורסצנציה"],"action":"רק אם אין צורך בפלואורסצנציה","img":"s20.jpg","credit":"Hamamatsu Photonics"},{"id":"s60","cat":"scan","name":"Hamamatsu NanoZoomer S60v2","sub":"","prop":false,"vendor":"Hamamatsu (יפן)","il":"לא אומת","tech":"סורק שקפים","s":[4,4,4,3,4,5],"specs":[["קיבולת","60 שקפים"],["פלואורסצנציה","6 ערוצים"],["מהירות","75 שניות ל-{{15×15 mm}} ב-{{40×}}"],["קבצים","NDPI"]],"pros":["קיבולת ביניים מתאימה","מהיר בשדה בהיר"],"cons":[],"action":null,"img":"s60.jpg","credit":"Hamamatsu Photonics"},{"id":"pann75","cat":"scan","name":"3DHISTECH Pannoramic 75","sub":"75 שקפים, שדה בהיר + פלואורסצנציה","prop":false,"vendor":"3DHISTECH (הונגריה)","il":"דגמים אחרים במכון ויצמן","tech":"סורק שקפים","s":[4,4,4,3,3,4],"specs":[["קיבולת","75 שקפים"],["שיטות","שדה בהיר ופלואורסצנציה"]],"pros":["קיבולת ביניים"],"cons":["מעט מפרטים מפורסמים"],"action":"עדיפות נמוכה","img":"pann75.jpg","credit":"3DHISTECH"},{"id":"phenoht","cat":"scan","name":"Akoya PhenoImager HT 2.0","sub":"כיום Quanterix","prop":false,"vendor":"Akoya / Quanterix","il":"רניום (לפי מידע מהלקוח)","tech":"סורק שקפים מולטיספקטרלי","s":[4,4,4,4,3,3],"specs":[["קיבולת","80 שקפים"],["פלואורסצנציה","הפרדה ספקטרלית של 6 עד 9 צבעים"],["מהירות","ב-{{20×}}: 10 שקפים לשעה בשדה בהיר, 5 בפלואורסצנציה"],["רזולוציה","{{0.25 µm/px}} ב-{{40×}}"]],"pros":["ריבוב ספקטרלי שסורקים כלליים לא נותנים","מפיץ מקומי (רניום)"],"cons":["איטי בשדה בהיר","סיכון ספק אחרי הרכישה על ידי Quanterix"],"action":"רק אם ריבוב ספקטרלי הוא צורך מרכזי","img":"phenoht.jpg","credit":"Akoya Biosciences"}],"CAPS":{"intro":"השוואה של רכיבי הסורקים לפי חמישה תחומים שהצוות ביקש: יעילות, דיוק במציאת הדגימה, קיצור שלבים, אוטומציה וזמן טכנאי. העובדות מגיעות מדפי מפרט, מדריכי משתמש ומדריכים של מערכי ציוד באוניברסיטאות. אף יצרן לא מפרסם זמן עבודה של טכנאי, ולכן כל זמני הטכנאי הם הערכה. זמני הסריקה הם נתוני יצרן לשטח של כ-{{15×15 mm}} אלא אם צוין אחרת, ולכן ההשוואה ביניהם גסה.","dims":[{"id":"eff","name":"יעילות","desc":"זמן סריקה לשקף בשדה בהיר ובפלואורסצנציה, שקפים לשעה, קיבולת"},{"id":"find","name":"דיוק במציאת הדגימה","desc":"זיהוי רקמה בתמונת הסקירה, מיקוד, חשיפה אוטומטית, רקמה חלשה או TMA"},{"id":"steps","name":"קיצור שלבים בדרך","desc":"פרופילי סריקה, ברקוד ושמות אוטומטיים, ייצוא לפורמט פתוח, חיבור לשרת"},{"id":"auto","name":"אוטומציה","desc":"עבודה בלי השגחה, זיהוי כשלים וסריקה חוזרת, הוספת שקפים תוך כדי, שליטה מרחוק"},{"id":"tech","name":"זמן טכנאי","desc":"זמן עבודה ידנית לאצווה ולשקף (5 = הכי מעט), והכשרה נדרשת"}],"items":{"vs200s":{"dims":{"eff":{"r":2,"t":"שדה בהיר כ-1.5 דקות ב-{{20×}}; פלואורסצנציה כ-14 דקות ב-{{20×}} (4 ערוצים). רק 6 שקפים. עם המטען (שדרוג באתר, 210 שקפים) הדירוג היה 5."},"find":{"r":5,"t":"זיהוי דגימה בתמונת הסקירה: אלגוריתם עוצמה וחדות, רשתות למידה עמוקה TruAI (כולל רשתות לפלואורסצנציה ואימון עצמי) או ציור ידני. הסרת שולי זכוכית, מילוי מבנים חלולים. מפת מיקוד, מצב מישור נטוי או מיקוד בכל אריח; אפשר למקד מחוץ לדגימה חלשה. חשיפה ומיקוד אוטומטיים."},"steps":{"r":3,"t":"פרויקטי סריקה נשמרים ומשותפים; פרויקט נפרד לכל שקף באצווה; סריקה דחופה בעדיפות. VSI, TIFF ו-DICOM, ממיר באצווה, תואם QuPath. במצב אצווה מהיר הברקוד לא נכנס לשם הקובץ."},"auto":{"r":2,"t":"יומן אצווה עם אזהרות לכל שקף, השהיה, המשך וסריקה חוזרת. 6 שקפים בלבד, ולכן אין ריצת לילה. עם המטען: החלפת מגשים תוך כדי, שליטה מרחוק ומתקן שמן אוטומטי (דירוג 5)."},"tech":{"r":2,"est":true,"t":"60 שקפי פלואורסצנציה = כ-10 טעינות, אחת לכל כ-84 דקות. כ-1.5 עד 2 שעות עבודה ידנית, ובעיקר צורך בנוכחות לאורך כ-14 שעות סריקה. עם המטען: ביקור אחד של 45 עד 75 דקות."}},"comps":["מצלמת ORCA מונוכרום ומצלמת צבע","מקורות אור לבחירה; עם CoolLED pE-10 ומסנני Kromnigon: עד 10 צבעים","עדשות X Line על צריח של 6 עמדות; מתקן שמן או שמן סיליקון אוטומטי","10 שיטות הדמיה (כולל קיטוב ושדה אפל)","השדרוג למטען הוא מה שהופך אותו לסורק של ריצת לילה"],"src":["https://evidentscientific.com/en/products/slide-scanners/vs200","https://medicine.biu.ac.il/sites/medicine/files/shared/ZABAM/docs/vs200-quick-operation-guide_2026_01.pdf","https://evidentscientific.com/en/insights/5-reasons-the-vs200-slide-scanner-is-a-core-essential","https://evidentscientific.com/en/applications/vs200-for-research","https://evidentscientific.com/en/news/evident-enhances-the-slideview-vs200"]},"versa8":{"dims":{"eff":{"r":1,"t":"שדה בהיר {{206 s}} ב-{{20×}}. 8 שקפים (שדרוג באתר ל-200). זמן פלואורסצנציה לא פורסם [לא מאומת]."},"find":{"r":3,"t":"לפי Leica, זיהוי רקמה מתקדם גם לדגימות חלשות. מיקוד בנקודות שהמשתמש מציב, והמהירות תלויה במספר הנקודות. Z-stack זמין. לפי מערך ב-Vanderbilt: סט חשיפה אחד לכל ערוץ בשקף."},"steps":{"r":2,"t":"הגדרת אצווה; תמונות לשרת Aperio eSlide Manager. פורמט SVS, נקרא בכלים פתוחים."},"auto":{"r":2,"t":"סריקה באצווה בלי השגחה, שימון אוטומטי לעדשות שמן {{40×}} ו-{{63×}}. התראות או API: לא אומת."},"tech":{"r":1,"est":true,"t":"נקודות מיקוד וחשיפה לכל שקף: כ-2 עד 3 דקות עבודה ידנית לשקף פלואורסצנציה, ועוד טעינה כל 8 שקפים."}},"comps":["גוף מיקרוסקופ Leica DM6","החלפה ממונעת בין מצלמת מונוכרום {{5.5 MP}} למצלמת צבע {{4.2 MP}}","צריח מסננים של 8 עמדות; 7 עמדות עדשה כולל {{63×}} שמן","סיכון: בדצמבר 2026 דף המוצר מפנה לדף הסורקים הכללי של Leica, שכבר לא מזכיר את VERSA. לבקש מ-Leica אישור על המשך מכירה ותמיכה"],"src":["https://www.leicabiosystems.com/sites/default/files/media_product-download/2022-07/Brochure_Aperio_Versa_DM6_%2895.13202_Rev_F_%29.pdf","https://www.vumc.org/dhsr/node/81","https://leicabiosystems.com/digital-pathology/scan/aperio-versa"]},"midi":{"dims":{"eff":{"r":3,"t":"שדה בהיר 3:20 עד 5:30 דקות (לפי רזולוציה); פלואורסצנציה 8:30 דקות ל-3 ערוצים. כ-10 עד 12 שקפי שדה בהיר לשעה. מגש של 12 שקפים. היצרן לא מציין את גודל השטח."},"find":{"r":3,"t":"זיהוי לפי סף בתמונת סקירה בשדה בהיר או שדה אפל (מצלמת {{3 MP}}), הסרת שולי זכוכית, מודול TMA. מפת מיקוד עם צפיפות נקודות מתכווננת, הסטת מיקוד לכל מסנן, EDF ו-Z-stack. חשיפה אוטומטית בפלואורסצנציה. הסקירה אינה פלואורסצנטית, ולכן רקמה חלשה או לא צבועה עלולה להתפספס [הערכה]."},"steps":{"r":3,"t":"פרופילי סריקה; הברקוד כשם השקף. MRXS עם ייצוא ל-TIFF, SVS ו-DICOM; שרתי SlideManager ו-SlideCenter."},"auto":{"r":3,"t":"טעינה וסריקה אוטומטית של 12 שקפים, התראה במייל בסיום."},"tech":{"r":3,"est":true,"t":"כ-5 טעינות ל-60 שקפי פלואורסצנציה (כ-1.7 שעות לכל מגש), ובחירת פרופיל."}},"comps":["מצלמת sCMOS {{pco.edge 4.2}} מוארת מאחור","מנוע אור Lumencor SOLA או Spectra III; 9 עמדות מסנן","מצלמת סקירה {{3 MP}}; 2 עדשות"],"src":["https://3dhistech.com/products-and-software/hardware/pannoramic-digital-slide-scanners/pannoramic-midi/","https://assets.thermofisher.com/TFS-Assets/APD/Product-Guides/US-Only-Pannoramic-MIDI-II-1-23-Users-Guide-EN.pdf"]},"axio":{"dims":{"eff":{"r":4,"t":"12 או 100 שקפים (מגשים של 4 שקפים). בתצורה לביולוגיה מרחבית: {{1 cm²}} ב-{{20×}} עם 8 ערוצי פלואורסצנציה ב-10 דקות (כ-22 דקות ל-{{15×15 mm}} [הערכה]). לפי Zeiss: 100 שקפים בפחות מיממה. זמן שדה בהיר לא פורסם."},"find":{"r":5,"t":"זיהוי רקמה מבוסס AI, וניגודיות TIE לזיהוי רקמה שקופה או חלשה. מיקוד מהיר בהבזק שמפחית הלבנה; מפת מיקוד עם נקודות ניתנות לעריכה. HDR ו-EDF. מצלמה נפרדת לתווית, עם ברקוד וזיהוי טקסט (OCR)."},"steps":{"r":4,"t":"אשף פרופילים, ופרופיל שונה לכל שקף באותה ריצה. CZI עם ייצוא; arivis Hub או ZEN Data Storage; SlideStream לחיבור ל-LIMS."},"auto":{"r":5,"t":"עד 100 שקפים בלי השגחה עם פרופילים מעורבים; נורות מצב לכל מגש; גישה מרחוק; כיול אוטומטי ושירות מונע מרחוק. מערכים מדווחים על ריצות לילה. הוספת מגשים תוך כדי סריקה: לא אומת."},"tech":{"r":4,"est":true,"t":"מגשים של 4 שקפים דורשים יותר טיפול (25 מגשים ל-100 שקפים), אבל זה ביקור אחד. כ-10 דקות לשיוך פרופילים לריצה, ועוד בקרת איכות."}},"comps":["מצלמות Axiocam 705 צבע, 712 מונו, 820 מונו ({{20 MP}}), או ORCA-Flash 4.0","מקור LED Viluma 7 (8 קווים, {{385–735 nm}}) או X-Cite Xylis II","שלושה גלגלי מסננים מסונכרנים; הבהוב LED בתנועת במה רציפה","מגשים גם לשקפים כפולים ({{2×3}} ו-{{4×3}} אינץ׳)","זמין בתצורה של 12 שקפים, שמתאימה לצורך"],"src":["https://asset-downloads.zeiss.com/catalogs/download/mic/0e1597f6-da92-4fa4-86ba-a2cb65783904/EN_product-info_Axioscan-7.pdf","https://www.zeiss.com/microscopy/us/products/imaging-systems/axioscan-for-biology.html","https://bookstack.cores.utah.edu/books/cell-imaging-user-training-manual/page/zeiss-axioscan-7"]},"s20":{"dims":{"eff":{"r":3,"t":"כ-30 שניות לשקף ב-{{20×}} וב-{{40×}}; 20 שקפים בכ-15 דקות. שדה בהיר בלבד, ללא פלואורסצנציה (בשדה בהיר לבד הדירוג היה 5)."},"find":{"r":3,"t":"מפת מיקוד מקדימה ו-Z-stack. מצב בקרת איכות לבדיקה לפני שמירה, וציון מיקוד אוטומטי שמסמן שקפים לסריקה חוזרת. אלגוריתם זיהוי הרקמה לא מתואר [לא מאומת]."},"steps":{"r":4,"t":"מקבל סל Sakura של 20 שקפים דרך מתאם, כך שהשקפים עוברים ישר מהמכסה בלי העברה. קורא ברקוד {{1D/2D}}. פורמט NDPI."},"auto":{"r":3,"t":"במצב אוטומטי מלא הסריקה מתחילה מיד בטעינה. קיבולת 20."},"tech":{"r":5,"est":true,"t":"כ-1 עד 2 דקות לסל של 20 שקפים, ועוד בדיקת השקפים שסומנו."}},"comps":["עדשה {{20×/0.75}}; מצב {{40×}} ב-{{0.23 µm/px}}","מתאם לסלי צביעה של Sakura","ללא פלואורסצנציה"],"src":["https://nanozoomer.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/sys/SBIS0143E_S20_RUO.pdf","https://nanozoomer.hamamatsu.com/resources/pdf/sys/SBIS0126E_NanoZoomer_Lineup.pdf"]},"s60":{"dims":{"eff":{"r":4,"t":"שדה בהיר כ-60 שניות ב-{{20×}} ו-75 שניות ב-{{40×}}. 60 שקפים (או 30 כפולים). פלואורסצנציה לפי היצרן: {{7×12 mm}} ב-6 ערוצים כ-16 דקות; {{10×10 mm}} ב-3 ערוצים ב-{{40×}} כ-15 עד 40 דקות לפי החשיפה."},"find":{"r":3,"t":"מפת מיקוד מקדימה, Z-stack עד 99 שכבות, הסטת מיקוד לכל אורך גל, ציון מיקוד ומצב בקרת איכות."},"steps":{"r":3,"t":"מצב אוטומטי או חצי-אוטומטי עם פרופיל לכל שקף. קריאת ברקוד {{2D}} דורשת תוכנה אופציונלית."},"auto":{"r":4,"t":"עד 60 שקפים בלי השגחה, וציון מיקוד שמסמן שקפים לסריקה חוזרת. טעינה רציפה לא מפורסמת לדגם הזה."},"tech":{"r":4,"est":true,"t":"שלוש קסטות לריצה והכנה מינימלית."}},"comps":["מקור אור מוליך-למחצה; 3 קוביות מסננים עם 6 מסנני עירור ופליטה (עד 6 ערוצים)","תומך בשקפים כפולים","אותה אופטיקה כמו S20 ({{20×/0.75}})"],"src":["https://nanozoomer.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/sys/SBIS0150E_S60v2_RUO.pdf","https://nanozoomer.hamamatsu.com/eu/en/products/product-for-research/C16600-01.html","https://nanozoomer.hamamatsu.com/resources/pdf/sys/SBIS0126E_NanoZoomer_Lineup.pdf"]},"pann75":{"dims":{"eff":{"r":5,"t":"שדה בהיר 1:30 דקות; פלואורסצנציה 8:30 דקות ל-3 ערוצים. 75 שקפים (3 מחסניות של 25) עם טעינה רציפה. לפי היצרן, עדשת הפלואורסצנציה {{10×}} מקצרת את זמן הסריקה בחצי."},"find":{"r":4,"t":"סריקה מקדימה מהירה בפלואורסצנציה רב-צבעית לזיהוי הדגימה, כך שגם רקמה פלואורסצנטית חלשה נמצאת. זיהוי רקמה וזכוכית לפי סף, תיקון שדה, דקונבולוציה, Z-stack ו-EDF."},"steps":{"r":4,"t":"פרופילי סריקה מרובים, קריאת ברקוד בשרת, ייצוא MRXS ל-TIFF, SVS ו-DICOM; חיבור ל-SlideManager ו-Quant."},"auto":{"r":4,"t":"טיפול אוטומטי מלא בשקפים וסריקה רציפה עם הוספת מחסניות. התראות במייל, כנראה כמו ב-MIDI [לא מאומת]."},"tech":{"r":4,"est":true,"t":"ביקור אחד ל-60 עד 75 שקפים: כ-10 עד 15 דקות טעינה והגדרה, ועוד בקרת איכות."}},"comps":["במה בתנועה רציפה; מצלמת צבע {{72 fps}} ועוד sCMOS של {{16 bit}}","עדשת פלואורסצנציה {{10×/0.3}} ייעודית","מנוע אור Lumencor או CoolLED pE-800"],"src":["https://www.3dhistech.com/?p=2190"]},"phenoht":{"dims":{"eff":{"r":4,"t":"עד 7 צבעים ל-{{15×15 mm}} בפחות מ-12 דקות; 80 שקפים בטעינה רציפה; הפרדת הצבעים רצה ברקע. מערכים מדווחים על כ-3 שקפי פלואורסצנציה של 6 צבעים לשעה, ועד 30 עד 60 דקות לשקף בשדה בהיר ועוד 9 ערוצים."},"find":{"r":4,"t":"תמונת סקירה בצבע, זיהוי הזכוכית, ואז סקירה בפלואורסצנציה לאיתור הרקמה. לרקמה חלשה אפשר לסמן לולאה בטוש. אלגוריתם TMA. חיישן גובה מודד עד 9 נקודות, והרשת מתעבה כשהרקמה לא אחידה. חשיפות קבועות לפי פרוטוקול, עם הגנה מרוויה."},"steps":{"r":4,"t":"מחקרים, פרוטוקולים וכללי סריקה לכל שקף או מגש. ברקוד {{1D/2D}}. שמירה ושחזור של הגדרות לסריקה חוזרת. QPTIFF עם הפרדת צבעים במכשיר."},"auto":{"r":4,"t":"שינוי סדר עדיפויות, השהיה להחלפת מגשים, התרעה מראש על שקפים שידלגו עליהם מחוסר מקום בדיסק, ונורות שגיאה."},"tech":{"r":3,"est":true,"t":"מגשים של 4 שקפים. מערך אחד דורש שני מפגשי הדרכה של שעה. הגדרת בדיקה חדשה (פרוטוקול, חשיפות, ספרייה ספקטרלית) לוקחת כשעה עד שעתיים פעם אחת; אחר כך הטעינה פשוטה."}},"comps":["הדמיה מולטיספקטרלית {{440–780 nm}}","LED פועם מסונכרן למצלמה","עדשות {{4×}}, {{10×}} ו-{{20×}}; אופטיקה לחישת גובה"],"src":["https://zmb.uzh.ch/dam/jcr:dd0daeda-a84c-46a1-8542-f0a65b4dc976/PhenoImagerHTUserManual%202%201%200%20rev0.pdf","https://www.selectscience.net/product/phenoimager-less-than-sup-greater-than-r-less-than-sup-greater-than-ht","https://www.ucd.ie/conway/technology/equipmentlisting/akoyaphenoimagerht20slidescanner.html","https://www.bumc.bu.edu/camed/our-impact/cores/phenoimager-ht-quantitative-pathology-imaging-system/"]}}}};
+(function () {
+const { CATS, CRIT, ITEMS, CAPS } = DATA;
+const CATC = { holo: ['--c-holo', '--c-holo-soft'], smlm: ['--c-smlm', '--c-smlm-soft'], chem: ['--c-chem', '--c-chem-soft'], scan: ['--c-scan', '--c-scan-soft'] };
+const BYID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const REF = { holo: 'nl96', smlm: 'vutara', chem: 'mirls' };
+const view = {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rich = s => esc(s).replace(/\{\{(.+?)\}\}/g, (m, x) => '<bdi dir="ltr"' + (x.length <= 22 ? ' class="nw"' : '') + '>' + x + '</bdi>');
+const L = s => '<bdi dir="ltr">' + esc(s) + '</bdi>';
+const catVars = c => '--cc:var(' + CATC[c][0] + ');--cs:var(' + CATC[c][1] + ');--tc:var(' + CATC[c][0] + ')';
+const quality = it => { let n = 0, d = 0; CRIT.forEach((c, k) => { n += c.w * it.s[k]; d += c.w; }); return n / (5 * d) * 100; };
+const byQ = (a, b) => quality(b) - quality(a);
+const imgTag = it => it.img ? '<img src="img/' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy">' : '<div class="ph">' + esc(it.name) + '</div>';
+const thumb = it => '<div class="thumb" style="' + catVars(it.cat) + '">' + imgTag(it) + '</div>';
+const TABS = [{ id: 'overview', name: 'סקירה' }].concat(CATS.map(c => ({ id: c.id, name: c.short, cat: c.id }))).concat([{ id: 'method', name: 'שיטה' }]);
+
+function parse() {
+  const h = (location.hash || '#overview').slice(1);
+  if (h.startsWith('p-') && BYID[h.slice(2)]) return { tab: BYID[h.slice(2)].cat, item: h.slice(2), mode: 'item' };
+  if (h === 'scan-caps' && CAPS) return { tab: 'scan', mode: 'caps' };
+  if (h.endsWith('-compare') && CATC[h.replace('-compare', '')]) return { tab: h.replace('-compare', ''), mode: 'compare' };
+  if (CATC[h]) return { tab: h, mode: 'item', item: view[h] || ITEMS.filter(i => i.cat === h).sort(byQ)[0].id };
+  if (TABS.some(t => t.id === h)) return { tab: h };
+  return { tab: 'overview' };
+}
+const go = h => { if (location.hash === '#' + h) render(); else location.hash = h; };
+
+function overview() {
+  const cards = CATS.map(c => {
+    const items = ITEMS.filter(i => i.cat === c.id).sort(byQ);
+    const p = c.id === 'scan' ? items[0] : BYID[REF[c.id]];
+    const alt = items.find(i => i.id !== p.id);
+    const pick = (it, label) => '<button class="pick" data-go="p-' + it.id + '">' + thumb(it) + '<small>' + label + '</small><b>' + L(it.name) + '</b><span>ציון ' + quality(it).toFixed(0) + '</span></button>';
+    return '<div class="catcard" style="' + catVars(c.id) + '"><h3>' + esc(c.name) + '</h3><div class="pair">' + pick(p, c.id === 'scan' ? 'הציון הגבוה' : 'הצעת Bruker') + pick(alt, c.id === 'scan' ? 'החלופה הבאה' : 'החלופה בעלת הציון הגבוה') + '</div><a href="#' + c.id + '-compare">השוואת כל ' + ITEMS.filter(i => i.cat === c.id).length + ' המכשירים</a></div>';
+  }).join('');
+  return '<section class="view"><div class="hero"><h2>ארבע קטגוריות, ' + ITEMS.length + ' מכשירים</h2><p>ההצעה של Bruker כוללת הולוטומוגרפיה (Nanolive), על-רזולוציה עם ריבוב (Vutara VXL + PlexFlo) והדמיה כימית תת-מיקרונית (mIRage-LS). נוסף עליה סורק שקפים אחד. לכל קטגוריה מוצגים המכשירים החלופיים, עם תמונה, מפרט, יתרונות וחסרונות, ציון וספק בישראל.</p></div>' +
+    '<p class="notice">עמוד זמני לצוות, ללא מחירים. נא לא להפיץ.</p><div class="catcards">' + cards + '</div></section>';
+}
+function category(r) {
+  const c = CATS.find(x => x.id === r.tab), items = ITEMS.filter(i => i.cat === c.id);
+  const rail = '<aside class="rail" aria-label="מכשירים בקטגוריה"><div class="rail-head"><h2>' + esc(c.short) + '</h2><div class="seg" role="group" aria-label="תצוגה"><button data-go="p-' + (view[c.id] || items.slice().sort(byQ)[0].id) + '" aria-pressed="' + (r.mode === 'item') + '">מכשיר</button><button data-go="' + c.id + '-compare" aria-pressed="' + (r.mode === 'compare') + '">השוואה</button>' + (c.id === 'scan' && CAPS ? '<button data-go="scan-caps" aria-pressed="' + (r.mode === 'caps') + '">יכולות</button>' : '') + '</div></div>' +
+    items.map(it => '<button class="ritem" data-go="p-' + it.id + '"' + (r.mode === 'item' && r.item === it.id ? ' aria-current="true"' : '') + '>' + thumb(it) + '<span><b>' + L(it.name) + '</b><small>' + (it.prop ? 'הצעת Bruker · ' : '') + esc(it.tech || '') + '</small></span><span class="sc">' + quality(it).toFixed(0) + '</span></button>').join('') + '</aside>';
+  const body = r.mode === 'caps' ? capsView(items) : r.mode === 'compare' ? compare(c, items) : product(BYID[r.item], items);
+  return '<section class="view" style="' + catVars(c.id) + '"><div class="catgrid">' + rail + '<div style="min-width:0;display:grid;gap:16px">' + body + '</div></div></section>';
+}
+function product(it, items) {
+  view[it.cat] = it.id;
+  const i = items.findIndex(x => x.id === it.id), prev = items[(i - 1 + items.length) % items.length], next = items[(i + 1) % items.length];
+  const rank = items.slice().sort(byQ).findIndex(x => x.id === it.id) + 1;
+  return '<article class="prod"><div class="prod-top"><div class="prod-head"><div class="eyebrow">' + (it.prop ? '<span class="chip prop">הצעת Bruker</span>' : '') + '<span class="chip cat">' + esc(it.tech || '') + '</span></div>' +
+    '<h2>' + L(it.name) + '</h2>' + (it.sub ? '<div class="sub">' + esc(it.sub) + '</div>' : '') +
+    '<dl class="kv"><dt>יצרן</dt><dd>' + esc(it.vendor) + '</dd><dt>ספק בישראל</dt><dd>' + esc(it.il || '—') + '</dd></dl>' +
+    (it.action ? '<div class="action">צעד הבא: ' + rich(it.action) + '</div>' : '') +
+    '</div><div class="prod-img">' + imgTag(it) + (it.credit ? '<span class="credit">תמונה: ' + esc(it.credit) + '</span>' : '') + '</div></div>' +
+    '<div class="prod-body"><div class="pcol"><h3>מפרט עיקרי</h3><div class="specs">' + (it.specs || []).map(s => '<div><span>' + esc(s[0]) + '</span><b style="font-weight:500">' + rich(s[1]) + '</b></div>').join('') + '</div></div>' +
+    '<div class="pcol"><h3>יתרונות</h3><ul class="pc pro">' + (it.pros || []).map(x => '<li>' + rich(x) + '</li>').join('') + '</ul><h3>חסרונות</h3><ul class="pc con">' + (it.cons || []).map(x => '<li>' + rich(x) + '</li>').join('') + '</ul></div>' +
+    '<div class="pcol"><h3>ציון</h3><div class="qbig"><b>' + quality(it).toFixed(0) + '</b><span class="muted">מתוך 100 · מקום ' + rank + ' מתוך ' + items.length + '</span></div><div class="bars">' + CRIT.map((cr, k) => '<div class="bar"><span>' + esc(cr.name) + '</span><span class="tr"><i style="width:' + it.s[k] * 20 + '%"></i></span><b>' + it.s[k] + '</b></div>').join('') + '</div><p class="hint">ציונים 1 עד 5: שיפוט של האנליסט על סמך מפרטים ומקורות.</p></div></div></article>' +
+    '<div class="pager"><button class="btn" data-go="p-' + prev.id + '">→ <span>הקודם <small>' + L(prev.name) + '</small></span></button><span class="hint" style="align-self:center">' + (i + 1) + ' מתוך ' + items.length + '</span><button class="btn" data-go="p-' + next.id + '"><span>הבא <small>' + L(next.name) + '</small></span> ←</button></div>';
+}
+function compare(c, items) {
+  const rows = items.slice().sort(byQ).map(it => '<tr' + (it.prop ? ' class="isprop"' : '') + '><td><div class="cmp-name">' + thumb(it) + '<div><button data-go="p-' + it.id + '">' + L(it.name) + '</button><div class="muted" style="font-size:.85rem">' + esc(it.tech || '') + (it.prop ? ' · הצעת Bruker' : '') + '</div></div></div></td><td class="n"><b class="nm" style="font-size:1.1rem">' + quality(it).toFixed(0) + '</b></td>' + it.s.map(v => '<td class="n"><span class="mini m' + v + '">' + v + '</span></td>').join('') + '<td style="min-width:170px">' + esc(it.il || '—') + '</td></tr>').join('');
+  return '<h2 style="font-size:1.5rem">' + esc(c.name) + ': השוואה</h2><p class="hint">ממוין לפי ציון. לחיצה על שם פותחת את מסך המכשיר.</p><div class="tbl"><table><thead><tr><th>מכשיר</th><th class="n">ציון</th>' + CRIT.map(cr => '<th class="n">' + esc(cr.short) + '</th>').join('') + '<th>ספק בישראל</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+function capsView(items) {
+  const C = DATA.CAPS;
+  const list = items.filter(it => C.items[it.id]);
+  const avg = it => { const d = C.items[it.id].dims; const v = C.dims.map(x => d[x.id] ? d[x.id].r : null).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+  list.sort((a, b) => avg(b) - avg(a));
+  const head = '<tr><th style="min-width:190px">תחום</th>' + list.map(it => '<th style="min-width:200px"><div class="cmp-name" style="grid-template-columns:56px 1fr;min-width:0">' + '<div class="thumb" style="width:56px;height:44px">' + imgTag(it) + '</div><button data-go="p-' + it.id + '">' + L(it.name) + '</button></div></th>').join('') + '</tr>';
+  const rows = C.dims.map(d => {
+    const best = Math.max.apply(null, list.map(it => (C.items[it.id].dims[d.id] || {}).r || 0));
+    return '<tr><th scope="row" style="text-align:start;vertical-align:top;background:var(--surface-2)"><b style="font-size:1rem;color:var(--ink)">' + esc(d.name) + '</b><div class="muted" style="font-weight:400;font-size:.85rem;margin-top:4px">' + esc(d.desc) + '</div></th>' +
+      list.map(it => { const x = C.items[it.id].dims[d.id]; if (!x) return '<td class="muted">אין נתון</td>';
+        return '<td style="vertical-align:top' + (x.r === best ? ';background:var(--good-soft)' : '') + '"><div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span class="mini m' + x.r + '">' + x.r + '</span>' + (x.r === best ? '<span class="chip rec">מוביל</span>' : '') + (x.est ? '<span class="chip est">הערכה</span>' : '') + '</div><div style="font-size:.9rem;line-height:1.45">' + rich(x.t) + '</div></td>'; }).join('') + '</tr>';
+  }).join('');
+  const foot = '<tr><th scope="row" style="text-align:start;background:var(--surface-2)">ממוצע חמשת התחומים</th>' + list.map(it => '<td><b class="nm" style="font-size:1.2rem">' + avg(it).toFixed(1) + '</b></td>').join('') + '</tr>';
+  const comps = list.map(it => { const x = C.items[it.id]; return '<div class="catcard" style="' + catVars('scan') + '"><div style="display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center">' + '<div class="thumb" style="width:76px;height:60px">' + imgTag(it) + '</div><h3 style="font-size:1rem;color:var(--ink)">' + L(it.name) + '</h3></div><ul class="pc pro">' + (x.comps || []).map(c => '<li>' + rich(c) + '</li>').join('') + '</ul>' + (x.src && x.src.length ? '<details><summary>מקורות</summary><ol style="margin:6px 0 0;padding-inline-start:18px;font-size:.82rem;word-break:break-word">' + x.src.map(u => '<li><a href="' + esc(u) + '" target="_blank" rel="noopener" dir="ltr">' + esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70)) + '</a></li>').join('') + '</ol></details>' : '') + '</div>'; }).join('');
+  return '<h2 style="font-size:1.5rem">סורקי שקפים: יתרונות יחסיים בתהליך העבודה</h2>' +
+    '<div class="callout" style="background:var(--accent-soft);border-inline-start:5px solid var(--accent)"><b style="font-size:1.08rem">השורה התחתונה: הטבלה טובה לצמצום הרשימה, לא לבחירת מכשיר. על הסדר הכללי אפשר לסמוך במידה סבירה; על הדירוג המדויק בין המובילים לא. Zeiss Axioscan 7, ‏Pannoramic 75 ו-Hamamatsu S60v2 הם המועמדים להמשך בדיקה, ו-Akoya רק אם נדרש ריבוב ספקטרלי. ההכרעה צריכה להתקבל אחרי הדגמה של כל יצרן על אותם שקפים שלנו.</b><span>למה: רוב המקורות הם עלוני יצרן ולא מבחן משווה; זמני הסריקה נמדדו בתנאים שונים; זמן הטכנאי הוא הערכה; יצרנים שמתעדים יותר קיבלו יתרון; הפרש של נקודה אחת או של עשירית בממוצע הוא בתוך הרעש. מה שכן יציב: עובדות מבניות (קיבולת, פלואורסצנציה, טעינה רציפה, ברקוד) והפערים הגדולים, כמו VERSA 8 בתחתית ו-VS200 בן 6 שקפים חלש ביעילות ובאוטומציה.</span></div>' +
+    '<p class="hint">' + rich(C.intro) + '</p>' +
+    '<div class="tbl caps"><table><thead>' + head + '</thead><tbody>' + rows + foot + '</tbody></table></div>' +
+    '<p class="hint">דירוג 1 עד 5 הוא יחסי בין שמונת הסורקים ומבוסס על המקורות שבכרטיסים למטה. תא ירוק = הדירוג הגבוה בתחום. "הערכה" = אין נתון מפורסם, והדירוג נשען על שלבי העבודה המתוארים.</p>' +
+    '<h2 style="font-size:1.3rem">רכיבים מבדלים לפי סורק</h2><div class="catcards">' + comps + '</div>';
+}
+function method() {
+  return '<section class="view"><div class="hero"><h2>איך נבנתה ההשוואה</h2></div><div class="method"><ol>' +
+    '<li><b>ציון מכשיר (0 עד 100):</b> כל מכשיר קיבל 1 עד 5 בשישה קריטריונים (' + CRIT.map(c => esc(c.name) + ' ' + c.w + '%').join(', ') + '). הציון הוא הממוצע המשוקלל, מומר לסולם של 100.<div class="formula">ציון = Σ (משקל × ציון קריטריון) ÷ (5 × Σ משקלים) × 100</div></li>' +
+    '<li><b>המקורות:</b> מפרטי יצרנים, מדריכי משתמש, מדריכים של מערכי ציוד באוניברסיטאות, והצעות שהתקבלו מספקים בישראל. הציונים הם שיפוט של האנליסט ולא מבחן משווה.</li>' +
+    '<li><b>מה אפשר להסיק:</b> פערים גדולים ועובדות מבניות (קיבולת, פלואורסצנציה, ריבוב, טעינה רציפה) יציבים. הפרש של נקודה אחת או של כמה נקודות בציון הכולל הוא בתוך הרעש. ההכרעה צריכה להתקבל אחרי הדגמה על אותן דגימות אצל כל ספק.</li>' +
+    '<li><b>ספקים בישראל:</b> חלק מהשיוכים נמסרו על ידי הצוות ולא אומתו באופן עצמאי.</li></ol></div></section>';
+}
+function render() {
+  const r = parse();
+  $('#tabs').innerHTML = TABS.map(t => '<a class="tab" href="#' + t.id + '"' + (t.cat ? ' style="' + catVars(t.cat) + '"' : '') + (r.tab === t.id ? ' aria-current="page"' : '') + '>' + (t.cat ? '<span class="dot"></span>' : '') + esc(t.name) + '</a>').join('');
+  $('#main').innerHTML = r.tab === 'overview' ? overview() : r.tab === 'method' ? method() : category(r);
+  const cur = document.querySelector('.ritem[aria-current="true"]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); window.scrollTo({ top: 0 }); } });
+document.addEventListener('keydown', e => {
+  if (!$('#intro').hidden) { if (e.key === 'Escape') closeIntro(); return; }
+  const r = parse(); if (r.mode !== 'item' || !r.item) return;
+  const items = ITEMS.filter(i => i.cat === r.tab), i = items.findIndex(x => x.id === r.item);
+  if (e.key === 'ArrowLeft') go('p-' + items[(i + 1) % items.length].id);
+  if (e.key === 'ArrowRight') go('p-' + items[(i - 1 + items.length) % items.length].id);
+});
+// intro on every visit; "?" reopens it
+const intro = $('#intro');
+function closeIntro() { intro.hidden = true; }
+$('#intro-go').addEventListener('click', closeIntro);
+intro.addEventListener('click', e => { if (e.target === intro) closeIntro(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-help]')) intro.hidden = false; });
+// theme toggle shared with the site (key csi-theme)
+const tb = $('#themeBtn');
+const curTheme = () => { try { return localStorage.getItem('csi-theme') || 'system'; } catch (e) { return 'system'; } };
+const paint = () => { const m = curTheme(); tb.textContent = m === 'light' ? '☀ תצוגה בהירה' : m === 'dark' ? '☾ תצוגה כהה' : '◐ לפי המערכת'; };
+tb.addEventListener('click', () => { const o = ['system', 'light', 'dark'], m = o[(o.indexOf(curTheme()) + 1) % 3]; try { if (m === 'system') localStorage.removeItem('csi-theme'); else localStorage.setItem('csi-theme', m); } catch (e) {} if (m === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', m); paint(); });
+paint();
+window.addEventListener('hashchange', render);
+render();
+})();
+</script>
+</body>
+</html>
